@@ -112,20 +112,7 @@ body{
     opacity: 1;
 }
 
-.pc {
-    background-color: #2476f1;
-    display: none;
-    padding: 40px;
-    border: 30px solid rgb(118, 116, 141);
-    box-shadow: inset 0px 0px 25px black;
-    z-index: 12;
-    position: absolute;
-    top: 0;
-    left: 0;
 
-    width: 100%;
-    height: 100%;
-}
 
 .btnX {
     position: absolute;
@@ -254,6 +241,7 @@ body{
 }
 
 .sizeTexto{
+    white-space: pre-wrap;
     width: 99%;
     height: 90%;
 }
@@ -282,13 +270,14 @@ body{
 }
 
 .boxBtn { /*dic com 2 botões (apagar e salvar*/
-    background-color: bisque;
+    background-color: transparent;
     align-self:flex-end;
     justify-content: space-between;
     align-items: center;
     padding: 5px;
+    gap: 10px;
     display: flex;
-    width: 25%;
+    width: 30%;
     height: 20%;
 }
 
@@ -505,6 +494,34 @@ body{
 
 
 
+/*--------------------------------------------------------------------------------------*/
+
+
+
+
+
+/*---------------------------------------NOTEBOOK----------------------------------------*/
+
+
+.escuroLaptop{
+    background-color: rgba(31, 28, 28, 0.7);
+    width: 100vw;
+    height: 100vh;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 12;
+}
+
+
+
+
+
 
 
 /* MENSAGENS DE ERRO*/
@@ -515,4 +532,51 @@ body{
     height: 11%;
     max-height: 11%;
     color: black;
+}
+
+/*Trava de Segurança Delete*/
+.seguranca {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    position: absolute;
+    top: 30%;
+    left: 25%;
+    background-color: rgba(68, 66, 66, 0.925);
+    color: white;
+    border: 1px solid;
+    box-shadow: 5px 5px 30px black;
+    font-size: xx-large;
+    width: 50%;
+    height: 50%;
+    z-index: 15;
+}
+
+.boxBtnSecurity{
+    display: flex;
+    gap: 15px;
+    padding: 5px;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.btnSeguranca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100px;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 5px 5px 30px rgba(0,0,0,0.7) ;
+    cursor: pointer;
+}
+
+.excluir{
+    background-color: red;
 }

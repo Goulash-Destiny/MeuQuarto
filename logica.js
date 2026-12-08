@@ -22,8 +22,7 @@ const mostrarNota = document.getElementById('notaMostrar');
 
 
 btnLamp.addEventListener('click', () => {
-    lampadaSom.currentTime = 0;
-    lampadaSom.play();
+    somBtn(lampadaSom);
     dark.classList.toggle('apagada'); //pega a div, interruptor ativa
 });
 
@@ -60,11 +59,12 @@ const inputText = document.getElementById('textoCaixa');
 //abrir janela
 btnDiary.addEventListener('click', () => {
     diary.style.display = 'flex';
-    papelSom.currentTime = 0;
-    papelSom.play();
+    somBtn(papelSom);
 });
  
  let indexAtual = null; //ele vai guardar a aba que está aberta(depois que clica no btn da nota)
+
+ let editando = false; //para controlar se eu estu editando ou não
  
 
  function renderizarDiario() {
@@ -79,8 +79,8 @@ btnDiary.addEventListener('click', () => {
         botao.classList.add('btnLista');
 
         botao.addEventListener('click', () => { //quando clicar no btn
-            papelSom.currentTime = 0;
-            papelSom.play(); //som do btn
+            somBtn(papelSom);
+
             const infoNotaLocal = document.getElementById('localinfoNota');
             const textoLocal = document.getElementById('localTexto'); //onde o texto salvo vai ficar 
             textoLocal.style.fontFamily = "Caveat, cursive";
@@ -114,8 +114,7 @@ btnDiary.addEventListener('click', () => {
 
 
 btnSave.addEventListener('click', () => {
-    escritaSom.currentTime = 0;
-    escritaSom.play();
+    somBtn(escritaSom);
     
     const nameInput = inputName.value.trim();
     const dateInput = inputDate.value.trim();
@@ -134,7 +133,12 @@ btnSave.addEventListener('click', () => {
         texto: textInput
     };
 
+    if(editando === true) { // se estiver editando substitui a nota na lista
+        listaGuarda[indexAtual] = nota; //pega o obj(nova versão) e coloca no lugar da antiga
+        editando = false; // depois de substituir, deixa de editar
+    }else{
     listaGuarda.push(nota); //coloca o objt na lista ao adicionar
+    };
 
     localStorage.setItem("notas", JSON.stringify(listaGuarda)); 
     //1: setItem ponhe, 2: "o nome da gaveta", 3: json.stringify transforma a array em texto (local n entende array) 
@@ -161,8 +165,7 @@ btnApagar.addEventListener('click', () => {
 //fechar janela
 backBtnDiary.addEventListener('click', () => {
     diary.style.display = 'none';
-    papelSom.currentTime = 0;
-    papelSom.play(); //som do btn
+    somBtn(papelSom);
 })
 
 
@@ -172,18 +175,47 @@ backBtnDiary.addEventListener('click', () => {
 
 const notaVoltarBtn = document.getElementById('voltarNota'); //btn voltar
 const notaExcluirBtn = document.getElementById('excluirNota'); //btn excluir
+const notaExcluirTrueBtn = document.getElementById('excluirNotaTrue'); //btn excluir
+const notaEditarBtn = document.getElementById('editarNota'); //btn excluir
+const voltarSegurancaBtn = document.getElementById('voltarSeguranca'); //btn excluir
+const security = document.getElementById('seguranca'); //btn excluir
+
+
+
 
 notaVoltarBtn.addEventListener('click', () => {
     mostrarNota.style.display = "none";
-    papelSom.currentTime = 0;
-    papelSom.play(); //som do btn
+    somBtn(papelSom);
 });
 
 notaExcluirBtn.addEventListener('click', () => {
-   listaGuarda.splice(indexAtual,1); //arranca um item do index referente ao btn clicado
-   localStorage.setItem("notas",JSON.stringify(listaGuarda)); //salva a lista de novo sem a nota excluida
-   mostrarNota.style.display = 'none'; //fecho já que essa nota n existe mais
-   renderizarDiario(); //desenha os btns de novo
+    security.style.display = 'flex';
+
+    voltarSegurancaBtn.addEventListener('click', () => {
+        security.style.display = 'none';
+    });
+
+    notaExcluirTrueBtn.addEventListener('click', () => {
+        listaGuarda.splice(indexAtual,1); //arranca um item do index referente ao btn clicado
+        localStorage.setItem("notas",JSON.stringify(listaGuarda)); //salva a lista de novo sem a nota excluida
+
+        mostrarNota.style.display = 'none'; //fecho já que essa nota n existe mais
+        security.style.display = 'none';
+        renderizarDiario(); //desenha os btns de novo
+    });
+});
+
+notaEditarBtn.addEventListener('click', () => {
+    const notaAtual = listaGuarda[indexAtual];
+    inputName.value = notaAtual.nome;
+    inputDate.value = notaAtual.data;
+    inputHumor.value = notaAtual.humor;
+    inputText.value = notaAtual.texto;
+
+    editando = true;
+
+    mostrarNota.style.display = 'none';
+
 });
 
 
@@ -211,8 +243,7 @@ const inputPoema = document.getElementById('inputPoema');
 //abrir a tela do poema
 btnPoema.addEventListener('click', () =>{
     poemaTela.style.display = 'flex';
-    btnSom.currentTime = 0;
-    btnSom.play();
+    somBtn(btnSom);
 });
 
 
@@ -239,8 +270,7 @@ const poemas = JSON.parse(localStorage.getItem("poemas")) || [{titulo: "", poema
 cincobtn.forEach((botao, index) =>{ //como é uma lista de 5 btn, precisa ter o evento em cada um dos elementos
 
     botao.addEventListener('click', () => { //click do botao
-    livroSom.currentTime = 0;
-    livroSom.play();
+    somBtn(livroSom);
 
     poemaMostrar.style.display = 'flex'; //abre o poema escrito
     indexPoemaAberto = index; //pega o id do objeto e guarda na v do começo
@@ -251,8 +281,7 @@ cincobtn.forEach((botao, index) =>{ //como é uma lista de 5 btn, precisa ter o 
 
 //ADICIONAR
 poemaAdicionar.addEventListener('click',() => {
-    escritaSom.currentTime = 0;
-    escritaSom.play();
+    somBtn(escritaSom);
      ""
     function adicionarPoema() {
 
@@ -325,14 +354,12 @@ renderizarPoema(indexPoemaAberto);
 //fechar mostrarPoema
 btnSairMostrarPoema.addEventListener('click', () => {
     poemaMostrar.style.display = 'none';
-    papelSom.currentTime = 0;
-    papelSom.play()
+    somBtn(papelSom);
 });
 
 btnPoemaSair.addEventListener('click', () =>{
     poemaTela.style.display = 'none';
-    btnSom.currentTime = 0;
-    btnSom.play();
+    somBtn(btnSom);
 });
 
 
@@ -343,6 +370,10 @@ btnPoemaSair.addEventListener('click', () =>{
 
 
 //MUSICA DO QUARTO
+function somBtn(audio){
+    audio.currentTime = 0;
+    audio.play();
+};
 
 const pauseBtn = document.getElementById('btnPause');
 const musicaQuarto = document.getElementById('somQuarto');

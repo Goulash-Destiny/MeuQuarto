@@ -20,15 +20,25 @@
         <audio id="somLampada" src="som/efeitoLampadabtn.mp3"></audio> 
 
         <button class="btnPause" id="btnPause">🎵</button> 
+
+        <div class="seguranca" id="seguranca">
+            <p>Tem certeza que deseja excluir?</p>
+            <div class="boxBtnSecurity">
+            <button class="btnSeguranca excluir" id="excluirNotaTrue">Sim</button>
+            <button class="btnSeguranca" id="voltarSeguranca">Não</button>
+            </div>
+        </div>
   
         <!-- ABA LAMPADA -->
         <div id="filtroLuz" class="escuro"></div> <!-- a div que cobre toda a tela, transparente-->
 
 
         <!-- ABA NOTEBOOK -->
-        <div id="containerLaptop" class="pc">
-            <button class="btnX" id="sairLaptop">X</button>
-        </div> <!-- notebook -->
+         <div id="containerLaptop" class="escuroLaptop">
+            <div class="pc">
+                <button class="btnX" id="sairLaptop">X</button>
+            </div> <!-- notebook -->
+        </div>
 
 
 
@@ -67,6 +77,7 @@
                     <div class="boxBtn">
                         <button class="btnDiary" id="excluirNota">Excluir</button>
                         <button class="btnDiary" id="voltarNota">Voltar</button>
+                        <button class="btnDiary" id="editarNota">Editar</button>
                     </div>
                 </div>
 
